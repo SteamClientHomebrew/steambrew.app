@@ -53,7 +53,8 @@ In your Steam folder:
 - `/usr/bin/steam` - Patched Steam Binary
 - `/usr/lib/millennium/` - Millennium Core Files
 - `/usr/share/millennium/` - Millennium Shims
-- `~/.local/share/millennium/` - Millennium Skins and Plugins
+- `~/.local/share/millennium/` - Millennium Plugins
+- `~/.steam/steam/millennium/themes/` - User Themes
 - `~/.config/millennium/` - Millennium Configuration
 
 :::

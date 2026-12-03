@@ -12,7 +12,7 @@ The abbreviation `%STEAM%` is just a placeholder for your actual Steam path. If 
 | -------------------------- | ----------------------------------------------   |
 | Millennium                 | `%STEAM%/wsock32.dll`, `%STEAM%/millennium/lib/` |
 | Millennium Assets          | `%STEAM%/millennium/bin/`                        |
-| Plugins                    | `%STEAM%/millennium/plugin`                      |
+| Plugins                    | `%STEAM%/millennium/plugins`                     |
 | Themes                     | `%STEAM%/millennium/themes`                      |
 | Logs                       | `%STEAM%/millennium/logs`                        |
 | User Config                | `%STEAM%/millennium/config`                      |
@@ -25,7 +25,7 @@ The abbreviation `%STEAM%` is just a placeholder for your actual Steam path. If 
 | Millennium Assets          | `/usr/share/millennium/assets`      |
 | Millennium API             | `/usr/share/millennium/shims`       |
 | Plugins                    | `~/.local/share/millennium/plugins` |
-| Themes                     | `~/.steam/steam/steamui/skins`      |
+| Themes                     | `~/.steam/steam/millennium/themes`  |
 | Logs                       | `~/.local/share/millennium/logs`    |
 | User Config                | `~/.config/millennium`              |
 | Plugin Runtime Environment | `~/.local/share/millennium/.venv`   |
