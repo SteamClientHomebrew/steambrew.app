@@ -4,7 +4,7 @@ const fluenty = {
     description: "A theme based off of Windows 11 design principles",
     version: "1.0.2",
     // yes I manually have to update this as patreon doesn't have an api for it
-    downloads: "24.3K",
+    downloads: "52.1K",
 };
 
 import React, { useRef, useState, useEffect } from "react";
@@ -75,14 +75,14 @@ function DisplayFluentyAd() {
     return (
         <>
             <a
-                className="card-wrap"
+                className="card-wrap fluenty-wrap"
                 href="/fluenty-steam"
                 ref={cardRef}
                 tabIndex={0}
                 style={{ position: "relative", userSelect: "none" }}
             >
                 <div
-                    className="card"
+                    className="card fluenty-card"
                     onContextMenu={handleContextMenu}
                     style={{ width: "100%", height: "100%" }}
                 >
@@ -96,6 +96,9 @@ function DisplayFluentyAd() {
                         <h3 className="card-title">Fluenty</h3>
                         <p className="card-description package-description">
                             {fluenty.description}
+                        </p>
+                        <p className="fluenty-support">
+                            No ads. No sponsors. Just Fluenty keeping Millennium alive ❤️
                         </p>
                         <div className="card-footer">
                             <div className="card-stats">
