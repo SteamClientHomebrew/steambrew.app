@@ -57,3 +57,6 @@ api/node_modules
 /steambrew/docs/.vitepress/dist
 CLAUDE.md
 bun.lock
+
+# local database snapshot
+.data/

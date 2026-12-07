@@ -2,6 +2,7 @@
     "name": "www",
     "private": true,
     "scripts": {
+        "db:pull": "bash scripts/pull-db.sh",
         "dev": "next dev",
         "build": "next build",
         "start": "next start",
