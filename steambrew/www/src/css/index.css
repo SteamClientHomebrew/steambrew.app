@@ -4793,3 +4793,26 @@ video {
     gap: 20px;
     align-items: center;
 }
+
+.load-more-container {
+    display: flex;
+    justify-content: center;
+    padding: 32px 0 8px;
+}
+
+.load-more-btn {
+    padding: 12px 28px;
+    border-radius: 10px;
+    border: 1px solid rgb(238, 238, 238);
+    background: rgb(238, 238, 238);
+    color: rgb(0, 0, 0);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.load-more-btn:hover {
+    border-color: rgb(255, 255, 255);
+    background: rgb(255, 255, 255);
+}

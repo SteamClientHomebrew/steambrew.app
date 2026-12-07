@@ -5,10 +5,12 @@ import RenderHeader from '@/components/HeaderComponent';
 import { DisplayFluentyAd } from '@/components/RenderFluenty';
 import '@/css/index.css';
 import Select from 'react-select';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import CreateCard from '@/components/ThemeCard';
 import ShowThemeSkeletonCards from '@/components/SkeletonCard';
 import { API_URL } from '@/utils/globals';
+
+const ROWS_PER_PAGE = 3;
 
 interface ThemeLibraryProps {
 	isSteamClient: boolean;
@@ -23,8 +25,13 @@ function ThemeLibrary({ isSteamClient }: ThemeLibraryProps) {
 	});
 	const [searchQuery, setSearchQuery] = useState('');
 	const [loading, setLoading] = useState(true);
+	const [visibleRows, setVisibleRows] = useState(ROWS_PER_PAGE);
+	const [columns, setColumns] = useState(3);
+	const gridRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
+		setVisibleRows(ROWS_PER_PAGE);
+
 		const fetchData = async () => {
 			try {
 				const response = await fetch(API_URL + '/api/v2');
@@ -80,6 +87,29 @@ function ThemeLibrary({ isSteamClient }: ThemeLibraryProps) {
 
 		fetchData();
 	}, [sortBy, selectedTags, searchQuery]);
+
+	useEffect(() => {
+		const grid = gridRef.current;
+		if (!grid) return;
+
+		const measure = () => {
+			const items = Array.from(grid.children).filter((item): item is HTMLElement => item instanceof HTMLElement && !item.classList.contains('fluenty-wrap'));
+			if (!items.length) return;
+			const count = items.filter((item) => item.offsetTop === items[0].offsetTop).length;
+			setColumns(count);
+		};
+
+		measure();
+		const observer = new ResizeObserver(measure);
+		observer.observe(grid);
+		window.addEventListener('resize', measure);
+		return () => {
+			observer.disconnect();
+			window.removeEventListener('resize', measure);
+		};
+	}, [loading, cards.length]);
+
+	const visibleCount = visibleRows * columns;
 
 	const [options, setOptions] = useState([
 		{ value: 1, label: 'Most Downloaded', checked: true },
@@ -167,11 +197,18 @@ function ThemeLibrary({ isSteamClient }: ThemeLibraryProps) {
 										<span className="no-results-description">Try adjusting your search or filters</span>
 									</div>
 								) : (
-									<div className="card-container">
+									<div className="card-container" ref={gridRef}>
 										<DisplayFluentyAd />
-										{cards.map((card, index) => (
+										{cards.slice(0, visibleCount).map((card, index) => (
 											<React.Fragment key={index}>{card}</React.Fragment>
 										))}
+									</div>
+								)}
+								{!loading && cards.length > visibleCount && (
+									<div className="load-more-container">
+										<button type="button" className="load-more-btn" onClick={() => setVisibleRows((rows) => rows + ROWS_PER_PAGE)}>
+											Load more
+										</button>
 									</div>
 								)}
 							</div>
