@@ -89,8 +89,13 @@ function DisplayFluentyAd() {
                     <div className="fluenty-visual">
                         <img
                             className="fluenty-window"
-                            src="https://raw.githubusercontent.com/SteamClientHomebrew/SteamBrew/refs/heads/main/steambrew/www/public/fluenty/steam-window.webp"
+                            src="https://raw.githubusercontent.com/SteamClientHomebrew/SteamBrew/refs/heads/main/steambrew/www/public/fluenty/steam-titlebar.webp"
                             alt="Steam client with the Fluenty theme"
+                        />
+                        <img
+                            className="fluenty-window fluenty-window-front"
+                            src="https://raw.githubusercontent.com/SteamClientHomebrew/SteamBrew/refs/heads/main/steambrew/www/public/fluenty/steam-window.webp"
+                            alt=""
                         />
                     </div>
                     <div className="card-body">

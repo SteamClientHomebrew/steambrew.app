@@ -3193,7 +3193,7 @@ a#submit-theme {
     background: rgb(30, 30, 31);
     display: flex;
     flex-direction: row-reverse;
-    min-height: 275px;
+    min-height: 345px;
 }
 
 .fluenty-visual {
@@ -3205,12 +3205,19 @@ a#submit-theme {
 .fluenty-window {
     position: absolute;
     top: 18%;
-    left: -10%;
+    left: 4%;
     width: 135%;
     max-width: none;
     border: 1px solid color-mix(in srgb, #4c4c4c 45%, transparent);
     border-radius: 10px 0 0 0;
     box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+}
+
+.fluenty-window-front {
+    top: 51%;
+    left: -24%;
+    width: 125%;
+    box-shadow: 0 0 48px rgba(0, 0, 0, 0.75);
 }
 
 .fluenty-card .card-body {
