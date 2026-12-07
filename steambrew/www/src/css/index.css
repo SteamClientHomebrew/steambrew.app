@@ -3189,17 +3189,28 @@ a#submit-theme {
     grid-column: 1 / -1;
 }
 
-.card.fluenty-card {
+.card-container .card.fluenty-card {
+    background: rgb(30, 30, 31);
     display: flex;
     flex-direction: row-reverse;
-    min-height: 180px;
+    min-height: 275px;
 }
 
-.fluenty-card .card-image {
+.fluenty-visual {
+    position: relative;
     width: 40%;
-    height: auto;
-    min-height: 180px;
     flex-shrink: 0;
+}
+
+.fluenty-window {
+    position: absolute;
+    top: 18%;
+    left: -10%;
+    width: 135%;
+    max-width: none;
+    border: 1px solid color-mix(in srgb, #4c4c4c 45%, transparent);
+    border-radius: 10px 0 0 0;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
 }
 
 .fluenty-card .card-body {
@@ -3229,10 +3240,9 @@ a#submit-theme {
         flex-direction: column;
     }
 
-    .fluenty-card .card-image {
+    .fluenty-visual {
         width: 100%;
         height: 184px;
-        min-height: 0;
     }
 
     .fluenty-card .card-body {

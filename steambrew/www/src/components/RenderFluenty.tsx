@@ -86,12 +86,13 @@ function DisplayFluentyAd() {
                     onContextMenu={handleContextMenu}
                     style={{ width: "100%", height: "100%" }}
                 >
-                    <img
-                        loading="lazy"
-                        className="card-image"
-                        src="https://i.imgur.com/2aAaAES.gif"
-                        data-holder-rendered="true"
-                    />
+                    <div className="fluenty-visual">
+                        <img
+                            className="fluenty-window"
+                            src="https://raw.githubusercontent.com/SteamClientHomebrew/SteamBrew/refs/heads/main/steambrew/www/public/fluenty/steam-window.webp"
+                            alt="Steam client with the Fluenty theme"
+                        />
+                    </div>
                     <div className="card-body">
                         <h3 className="card-title">Fluenty</h3>
                         <p className="card-description package-description">
@@ -117,23 +118,6 @@ function DisplayFluentyAd() {
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div className="downloadTag">
-                        <svg
-                            className="package-stat-icon"
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 16 16"
-                            width="16"
-                            height="16"
-                        >
-                            <path
-                                fillRule="evenodd"
-                                d="M7.47 10.78a.75.75 0 001.06 0l3.75-3.75a.75.75 0 00-1.06-1.06L8.75 8.44V1.75a.75.75 0 00-1.5 0v6.69L4.78 5.97a.75.75 0 00-1.06 1.06l3.75 3.75zM3.75 13a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5z"
-                            ></path>
-                        </svg>
-                        <span className="downloadTagText">
-                            {fluenty.downloads}
-                        </span>
                     </div>
                 </div>
                 {contextMenu.visible && (
