@@ -39,40 +39,34 @@ And that's it!
 
 ::: details NixOS
 
-Step 1 is done in flake.nix file.
-Steps 2, 3.a, 3.b are done in configuration.nix file.
+Remove `steamWithMillennium` from your configuration.
 
-1. Remove input from your flake:
-
-```nix
-inputs.millennium.url = "git+https://github.com/SteamClientHomebrew/Millennium";
-```
-
-2. Remove millennium overlay:
-
-```nix
-nixpkgs.overlays = [ inputs.millennium.overlays.default ];
-```
-
-3.a If you're using a NixOS Steam module, remove millennium as the Steam package:
+If you're using a NixOS Steam module, go back to the regular Steam package:
 
 ```nix
 programs.steam = {
   enable = true;
-  package = pkgs.steam-millennium; # [!code --]
+  package = pkgs.steamWithMillennium; # [!code --]
 };
 ```
 
-3.b If you're not using the Steam module, just remove millennium from your list of packages:
+If you're not using the Steam module, remove it from your list of packages:
 
 ```nix
 environment.systemPackages = with pkgs; [
 # Your other packages...
-steam-millennium # [!code --]
+steamWithMillennium # [!code --]
 ];
 ```
 
-4. You may need to manually delete Themes, Config and Plugins. (replacing {steam}, {$HOME} with actual locations)
+If you installed Millennium through the old flake, also remove its input and overlay:
+
+```nix
+inputs.millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix"; # [!code --]
+nixpkgs.overlays = [ inputs.millennium.overlays.default ]; # [!code --]
+```
+
+You may need to manually delete Themes, Config and Plugins. (replacing {steam}, {$HOME} with actual locations)
 
 - `{steam}/millennium/themes` - User Themes
 - `{$HOME}/.config/millennium` - Config

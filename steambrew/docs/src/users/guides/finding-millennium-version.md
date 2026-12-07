@@ -14,7 +14,7 @@ order: 4
 # Arch Linux
 pacman -Q millennium
 # NixOS
-nix eval --raw '.#nixpkgs.legacyPackages.x86_64-linux.millennium.version'
+nix eval --raw nixpkgs#millennium.version
 # Other Distributions
 # There is no current documentation on how find Millennium's version from the terminal.
 # You'll need run 'steam' directly from the terminal and

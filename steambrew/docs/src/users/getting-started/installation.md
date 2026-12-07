@@ -32,44 +32,35 @@ After installing Millennium through the AUR, simply launch steam.
 
 :::
 
-::: details NixOS
+::::: details NixOS
 
-We officially offer nix package for millennium. Currently, it isn't available in nixpkgs, but you can use our flake.
+Millennium is packaged in [nixpkgs](https://search.nixos.org/packages?channel=unstable&query=millennium) for `x86_64-linux`. The `steamWithMillennium` package is Steam with Millennium loaded into it.
 
-- Step 1 is done in flake.nix file.
-- Steps 2, 3.a, 3.b are done in configuration.nix file.
-
-1. Add input to your flake:
-
-```nix
-millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-```
-
-2. Import millennium overlay:
-
-```nix
-nixpkgs.overlays = [ inputs.millennium.overlays.default ];
-```
-
-3.a If you're using a NixOS Steam module, set millennium as the Steam package:
+If you're using the NixOS Steam module, set it as the Steam package:
 
 ```nix
 programs.steam = {
   enable = true;
-  package = pkgs.millennium-steam;
+  package = pkgs.steamWithMillennium;
 };
 ```
 
-3.b If you're not using the Steam module, just replace steam with millennium in your list of packages:
+If you're not using the Steam module, install it in place of Steam:
 
 ```nix
 environment.systemPackages = [
   # Your other packages...
-  inputs.millennium.packages."${pkgs.system}".millennium-steam
+  pkgs.steamWithMillennium
 ];
 ```
 
+The nixpkgs package is maintained by the nixpkgs community, not the Millennium team. Report packaging issues on [nixpkgs](https://github.com/NixOS/nixpkgs/issues) and updates arrive with your nixpkgs.
+
+::: warning Using the old flake?
+The `packages/nix` flake in the Millennium repository has been removed. Delete the `millennium` input from your `flake.nix`, remove `inputs.millennium.overlays.default` from `nixpkgs.overlays`, and switch to `pkgs.steamWithMillennium` as above.
 :::
+
+:::::
 
 ::: details Other Distributions
 
