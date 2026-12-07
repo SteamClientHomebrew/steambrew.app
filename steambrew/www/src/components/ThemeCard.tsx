@@ -3,6 +3,42 @@
 import React, { useRef, useState, useEffect } from 'react';
 
 const GLOBAL_CONTEXT_MENU_EVENT = '__STEAMBREW_CONTEXT_MENU__';
+const FALLBACK_IMAGE = 'https://i.imgur.com/Ritvk0y.png';
+
+function StaticCardImage({ src }: { src: string }) {
+	const canvasRef = useRef<HTMLCanvasElement>(null);
+	const [failed, setFailed] = useState(false);
+	const [frozen, setFrozen] = useState(false);
+	const current = failed ? FALLBACK_IMAGE : src;
+
+	const freeze = (img: HTMLImageElement) => {
+		const canvas = canvasRef.current;
+		const context = canvas?.getContext('2d');
+		if (!canvas || !context || !img.naturalWidth || !img.naturalHeight) return;
+		canvas.width = img.naturalWidth;
+		canvas.height = img.naturalHeight;
+		context.drawImage(img, 0, 0);
+		setFrozen(true);
+	};
+
+	return (
+		<>
+			<img
+				loading="lazy"
+				className={`card-image${failed ? ' no-image' : ''}`}
+				style={frozen ? { display: 'none' } : undefined}
+				onLoad={(e) => freeze(e.currentTarget)}
+				onError={() => {
+					setFrozen(false);
+					setFailed(true);
+				}}
+				src={current}
+				data-holder-rendered="true"
+			/>
+			<canvas ref={canvasRef} className={`card-image${failed ? ' no-image' : ''}`} style={frozen ? undefined : { display: 'none' }} />
+		</>
+	);
+}
 
 function CreateCard(item) {
 	const data = item.data;
@@ -73,17 +109,7 @@ function CreateCard(item) {
 		<>
 			<a className="card-wrap" href={`/theme/${data.data.id}`} onContextMenu={handleContextMenu} ref={cardRef} tabIndex={0} style={{ position: 'relative', userSelect: 'none' }}>
 				<div className="card" style={{ width: '100%', height: '100%' }}>
-					<img
-						loading="lazy"
-						className="card-image"
-						onError={({ currentTarget }) => {
-							currentTarget.onerror = null;
-							currentTarget.src = 'https://i.imgur.com/Ritvk0y.png';
-							currentTarget.className = 'card-image no-image';
-						}}
-						src={data?.header_image == '[NO-IMAGE]' ? 'https://i.imgur.com/Ritvk0y.png' : data?.header_image}
-						data-holder-rendered="true"
-					/>
+					<StaticCardImage src={data?.header_image == '[NO-IMAGE]' ? FALLBACK_IMAGE : data?.header_image} />
 					<div className="card-body">
 						<h3 className="card-title">{data.name}</h3>
 						<p className="card-description package-description">{data.description}</p>
