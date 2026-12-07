@@ -21,15 +21,15 @@ https://github.com/SteamClientHomebrew/ThemeTemplate
 
 ::: tip
 Many developers choose to place their work in a folder outside of the theme directory.
-To do this, simply create a soft or hard symbolic link from your development folder, to the skins folder.
+To do this, simply create a soft or hard symbolic link from your development folder, to the themes folder.
 :::
 
 ::: code-group
 
 ```powershell [Windows]
 # Note: this is a PowerShell script
-# cd into Steam skins folder
-cd "$(gp 'HKLM:\SOFTWARE\Wow6432Node\Valve\Steam' | % InstallPath)\steamui\skins"
+# cd into Millennium's themes folder
+cd "$(gp 'HKLM:\SOFTWARE\Wow6432Node\Valve\Steam' | % InstallPath)\millennium\themes"
 # clone the repository
 git clone "https://github.com/SteamClientHomebrew/ThemeTemplate"
 cd ThemeTemplate
@@ -39,8 +39,8 @@ code .
 ```
 
 ```bash [Linux]
-# cd into Steam skins folder
-cd ~/.steam/steam/steamui/skins
+# cd into Millennium's themes folder
+cd ~/.steam/steam/millennium/themes
 # clone the repository
 git clone "https://github.com/SteamClientHomebrew/ThemeTemplate"
 cd ThemeTemplate
