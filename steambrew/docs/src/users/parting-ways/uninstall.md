@@ -16,7 +16,7 @@ You can then proceed with the removal process.
 ## Linux
 
 :::danger
-This will remove all Millennium files, including your themes and plugins.
+Using `--purge`, or deleting the folders by hand, will also remove your themes and plugins.
 :::
 
 ::: details Arch Linux
@@ -27,10 +27,10 @@ Remove the `millennium` package with your AUR helper:
 paru -Rns millennium
 ```
 
-You'll need to delete your configuration and plugins manually:
+Removing the package also removes the links Millennium placed in your Steam folder. To delete your configuration, themes and plugins as well, run:
 
 ```sh
-rm -rf "${XDG_CONFIG_HOME:-$HOME/.config}/millennium" "${XDG_DATA_HOME:-$HOME/.local/share}/millennium"
+curl -fsSL "https://steambrew.app/uninstall.sh" | bash -s -- --hooks-only --purge
 ```
 
 And that's it!
@@ -76,12 +76,18 @@ You may need to manually delete Themes, Config and Plugins. (replacing {steam}, 
 
 ::: details Other Distributions
 
+Run the uninstall script. It removes Millennium's libraries and the links it placed in your Steam folder, and keeps your themes, plugins and settings.
+
 ```sh
-sudo rm -rf \
-/usr/lib/millennium \
-/usr/share/millennium \
-"${XDG_CONFIG_HOME:-$HOME/.config}/millennium" \
-"${XDG_DATA_HOME:-$HOME/.local/share}/millennium"
+curl -fsSL "https://steambrew.app/uninstall.sh" | bash
 ```
+
+To also delete your themes, plugins, settings and logs, pass `--purge`:
+
+```sh
+curl -fsSL "https://steambrew.app/uninstall.sh" | bash -s -- --purge
+```
+
+This installer is entirely open source, you can audit the [source code](https://github.com/SteamClientHomebrew/Millennium/blob/main/scripts/uninstall.sh).
 
 :::
