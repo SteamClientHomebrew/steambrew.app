@@ -10,7 +10,7 @@ This is system specifically dedicated to allowing users to easily edit CSS color
 
 Adding theme colors is a simple and effective way to let the end-user change CSS color variables within the theme editor, without having to directly touch any code.
 
-To use theme colors, add the following config to your `skin.json`. Ensure that there is nothing other than 1 `:root {}` inside the file, and no other code or comments.
+To use theme colors, add the following config to your `skin.json`. Ensure that there is nothing other than 1 `:root {}` inside the file, and no other code. Comments are only for the [color metadata](#adding-color-metadata) below. Put each color on a line of its own, and start each comment on a line of its own.
 
 ```json [skin.json]
 {
