@@ -91,6 +91,16 @@ If you're using `UseDefaultPatches`, do not use `Patches` or `Steam-Webkit`. The
 			<td>❌</td>
 			<td>tells Millennium to use a predefined schema of <code>Patches</code> for less clutter in your json.</td>
 		</tr>
+		<tr>
+			<td><a href="#requiring-plugins">requires</a></td>
+			<td>❌</td>
+			<td>A list of plugins your theme can't be used without</td>
+		</tr>
+		<tr>
+			<td><a href="#requiring-plugins">dependencies</a></td>
+			<td>❌</td>
+			<td>A list of plugins your theme works with, but doesn't need</td>
+		</tr>
 	</tbody>
 </table>
 
@@ -131,6 +141,20 @@ We go a little bit more into depth with `Patches` in [custom structuring](../int
     </tr>
   </tbody>
 </table>
+
+### Requiring Plugins
+
+```json
+{
+	"requires": ["com.example.library@>=1.2.0"],
+	"dependencies": ["com.example.extras"]
+}
+```
+
+- **`requires`**: your theme can't be selected until all of these plugins are installed, enabled and in the requested version range. If the user disables one while your theme is active, they are asked first, and Steam goes back to the default theme.
+- **`dependencies`**: your theme can be selected either way.
+
+When a plugin from either list is missing or disabled, the user is warned while installing your theme. The entries are written the same way as in a plugin, see [depending on other plugins](../../plugins/structure/config#depending-on-other-plugins).
 
 ### GitHub Property Node
 

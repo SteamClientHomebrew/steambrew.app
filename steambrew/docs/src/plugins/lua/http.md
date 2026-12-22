@@ -13,6 +13,7 @@ HTTP client module for Millennium Lua plugins. Provides a simple, flexible API f
 - [post](#post)
 - [put](#put)
 - [delete](#delete)
+- [download](#download)
 
 ### Usage
 
@@ -264,6 +265,51 @@ elseif res.status == 204 then
   print("deleted")
 else
   print("unexpected status:", res.status)
+end
+```
+
+---
+
+## download
+
+### Abstract
+
+Download a file straight to disk, without loading it into memory first. An existing file at `path` is overwritten, and the folder it goes in has to exist.
+
+### Parameters
+
+| Parameter |  Type  | Description            |
+| --------- | :----: | ---------------------- |
+| url       | string | URL to download        |
+| path      | string | Where to save the file |
+| options   | table  | Optional, see below    |
+
+`options` accepts `headers`, `timeout`, `follow_redirects`, `verify_ssl` and `user_agent` from [HTTPOptions](#httpoptions). There is no timeout unless you set one, and the default `user_agent` is `"Millennium/1.0"`.
+
+### Returns
+
+- `result` (table | nil) — `success` (boolean), `status` (integer) and `bytes_written` (integer), or `nil` on failure
+- `error` (string | nil) — Error message if the download failed
+
+::: warning
+An error page from the server, such as a 404, is saved to `path` as well. Check `status` before using the file.
+:::
+
+### Usage
+
+```lua
+local http = require("http")
+
+local path = "/path/to/file.zip"
+local res, err = http.download("https://example.com/file.zip", path)
+
+if not res then
+  print("download failed:", err)
+elseif res.status ~= 200 then
+  os.remove(path)
+  print("unexpected status:", res.status)
+else
+  print("bytes written:", res.bytes_written)
 end
 ```
 
