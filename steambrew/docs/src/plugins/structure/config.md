@@ -10,13 +10,47 @@ If you're using the plugin template, you don't need to add anything; it will wor
 
 ## `[plugin]`
 
-| Key           | Type   | Description                                                |
-| ------------- | ------ | ---------------------------------------------------------- |
-| `id`          | string | Unique plugin identifier (e.g. `com.example.boilerplate`). |
-| `name`        | string | Human-readable plugin name.                                |
-| `version`     | string | Plugin version.                                            |
-| `author`      | string | Plugin author.                                             |
-| `description` | string | Short plugin description.                                  |
+| Key            | Type     | Description                                                                                 |
+| -------------- | -------- | ------------------------------------------------------------------------------------------- |
+| `id`           | string   | Unique plugin identifier (e.g. `com.example.boilerplate`).                                  |
+| `name`         | string   | Human-readable plugin name.                                                                 |
+| `version`      | string   | Plugin version.                                                                             |
+| `author`       | string   | Plugin author.                                                                              |
+| `description`  | string   | Short plugin description.                                                                   |
+| `requires`     | string[] | Plugins this one cannot run without. See [below](#depending-on-other-plugins).              |
+| `dependencies` | string[] | Plugins this one works with, but can run without. See [below](#depending-on-other-plugins). |
+
+### Depending on other plugins
+
+```toml
+[plugin]
+id = "com.example.boilerplate"
+# ...
+requires = ["com.example.library@>=1.2.0"]
+dependencies = ["com.example.extras"]
+```
+
+Both lists are optional, and the plugins in them are loaded before yours.
+
+- **`requires`**: your plugin can't be enabled until all of these are installed, enabled and in the requested version range. Disabling one of them also disables your plugin, after asking the user.
+- **`dependencies`**: your plugin runs either way.
+
+When a plugin from either list is missing or disabled, the user is warned while installing yours. The installation itself is never blocked.
+
+Each entry is the plugin's `id`, optionally followed by `@` and a version. For a plugin that has a `plugin.json` instead of a `millennium.toml`, use the `name` from that file.
+
+| Entry                         | Accepts                |
+| ----------------------------- | ---------------------- |
+| `com.example.library`         | any version            |
+| `com.example.library@1.2.0`   | exactly `1.2.0`        |
+| `com.example.library@>=1.2.0` | `1.2.0` or newer       |
+| `com.example.library@<2.0.0`  | anything below `2.0.0` |
+
+`>`, `<=` and `=` work too.
+
+::: warning
+Write versions in full (`1.2.0`, not `1.2`) and use one comparison per entry. A version or range that Millennium can't read accepts every version.
+:::
 
 ## `[assets]`
 

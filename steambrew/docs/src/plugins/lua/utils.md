@@ -41,6 +41,7 @@ order: 2
 - [Encoding](#encoding)
     - [base64_encode](#base64-encode)
     - [url_encode](#url-encode)
+    - [url_decode](#url-decode)
     - [hex_encode](#hex-encode)
     - [to_hex](#to-hex)
     - [from_hex](#from-hex)
@@ -680,6 +681,28 @@ The URL encoded string.
 
 ```lua
 local encoded = utils.url_encode("hello world")
+```
+
+### url_decode
+
+#### Abstract
+
+Decode a URL encoded string. A `+` is left as it is, not turned into a space.
+
+#### Parameters
+
+| Parameter |  Type  | Description      |
+| --------- | :----: | ---------------- |
+| input     | string | String to decode |
+
+#### Returns
+
+The decoded string.
+
+#### Usage
+
+```lua
+local decoded = utils.url_decode("hello%20world")
 ```
 
 ### hex_encode

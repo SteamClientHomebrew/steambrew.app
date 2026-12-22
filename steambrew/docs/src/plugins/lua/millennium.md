@@ -9,7 +9,9 @@ order: 1
 - [ready](#ready)
 - [version](#version)
 - [steam_path](#steam-path)
+- [get_install_path](#get-install-path)
 - [call_frontend_method](#call-frontend-method)
+- [is_plugin_enabled](#is-plugin-enabled)
 - [cmp_version](#cmp-version)
 
 ### Usage
@@ -91,6 +93,22 @@ This is not guaranteed to be the path Millennium is installed to.
 local path = millennium.steam_path()
 ```
 
+## get_install_path
+
+### Abstract
+
+Returns the folder Millennium keeps its files in. On Windows this is the `millennium` folder inside the Steam path, on Linux and macOS it's Millennium's config folder.
+
+### Returns
+
+Full path to the folder (string), or an empty string if it couldn't be determined.
+
+### Usage
+
+```lua
+local path = millennium.get_install_path()
+```
+
 ## call_frontend_method
 
 ### Abstract
@@ -133,6 +151,30 @@ Millennium.exposeObj({ classname });
 ::: info
 Millennium will not type check your payload sent from the backend to the frontend. This means nothing is stopping classname.method from accepting ex: country as a boolean, and age as a string. Always check the received data type in the frontend.
 :::
+
+## is_plugin_enabled
+
+### Abstract
+
+Check whether the user has enabled a plugin.
+
+### Parameters
+
+| Parameter |  Type  | Description                                                         |
+| --------- | :----: | ------------------------------------------------------------------- |
+| name      | string | The plugin's `id`, or the `name` in its `plugin.json` if it has one |
+
+### Returns
+
+True if the plugin is enabled, false otherwise (boolean).
+
+### Usage
+
+```lua
+if millennium.is_plugin_enabled("com.example.library") then
+    -- the other plugin is enabled
+end
+```
 
 ## cmp_version
 
